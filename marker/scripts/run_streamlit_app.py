@@ -1,6 +1,7 @@
 import subprocess
 import os
 import sys
+from security import safe_command
 
 
 def streamlit_app_cli():
@@ -10,4 +11,4 @@ def streamlit_app_cli():
     cmd = ["streamlit", "run", app_path, "--server.fileWatcherType", "none", "--server.headless", "true"]
     if argv:
         cmd += ["--"] + argv
-    subprocess.run(cmd, env={**os.environ, "IN_STREAMLIT": "true"})
+    safe_command.run(subprocess.run, cmd, env={**os.environ, "IN_STREAMLIT": "true"})

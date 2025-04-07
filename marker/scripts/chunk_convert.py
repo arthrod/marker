@@ -2,6 +2,7 @@ import argparse
 import os
 import subprocess
 import pkg_resources
+from security import safe_command
 
 
 def chunk_convert_cli():
@@ -17,4 +18,4 @@ def chunk_convert_cli():
     cmd = f"{script_path} {args.in_folder} {args.out_folder}"
 
     # Execute the shell script
-    subprocess.run(cmd, shell=True, check=True)
+    safe_command.run(subprocess.run, cmd, shell=True, check=True)
